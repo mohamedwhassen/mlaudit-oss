@@ -60,8 +60,7 @@ def test_duplicate_json_keys_root_and_nested_rejected() -> None:
     assert any(f.rule_id == "MLA-SFT-005" and f.severity is Severity.CRITICAL for f in f_root)
 
     raw_meta = (
-        b'{"__metadata__":{"a":"1","a":"2"},'
-        b'"w":{"dtype":"F32","shape":[1],"data_offsets":[0,4]}}'
+        b'{"__metadata__":{"a":"1","a":"2"},"w":{"dtype":"F32","shape":[1],"data_offsets":[0,4]}}'
     )
     f_meta = scan_safetensors_bytes(_pack_st(raw_meta, b"\x00" * 4), "dup_meta.safetensors")
     assert any(f.rule_id == "MLA-SFT-005" and f.severity is Severity.CRITICAL for f in f_meta)
@@ -141,5 +140,7 @@ def test_strict_non_monotonic_declaration_order() -> None:
     ).encode()
     payload = _pack_st(hdr, b"\x00" * 16)
     assert scan_safetensors_bytes(payload, "reordered.safetensors") == []
-    strict_f = scan_safetensors_bytes(payload, "reordered.safetensors", policy=ScanPolicy(strict=True))
+    strict_f = scan_safetensors_bytes(
+        payload, "reordered.safetensors", policy=ScanPolicy(strict=True)
+    )
     assert any(f.rule_id == "MLA-SFT-014" and f.severity is Severity.MEDIUM for f in strict_f)

@@ -78,9 +78,7 @@ def test_protocol0_inst_posix_system_caught() -> None:
     payload = b"(S'id'\niposix\nsystem\n."
     findings = scan_pickle_bytes(payload, "p0_inst.pkl")
     assert any(
-        f.rule_id == "MLA-PKL-001"
-        and f.severity is Severity.CRITICAL
-        and "INST" in f.message
+        f.rule_id == "MLA-PKL-001" and f.severity is Severity.CRITICAL and "INST" in f.message
         for f in findings
     )
 
@@ -185,8 +183,8 @@ def test_newobj_and_newobj_ex_and_obj_dynamic_caught() -> None:
     f1 = scan_pickle_bytes(p_newobj, "newobj.pkl")
     assert any(f.rule_id == "MLA-PKL-001" for f in f1)
 
-    p_newobj_ex = b"\x80\x04" + _s("builtins") + _s("getattr") + b"\x93)}R)} \x92.".replace(
-        b" ", b""
+    p_newobj_ex = (
+        b"\x80\x04" + _s("builtins") + _s("getattr") + b"\x93)}R)} \x92.".replace(b" ", b"")
     )
     f2 = scan_pickle_bytes(p_newobj_ex, "newobj_ex.pkl")
     assert any(f.rule_id == "MLA-PKL-004" for f in f2)

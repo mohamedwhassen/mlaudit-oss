@@ -42,7 +42,10 @@ def test_benign_gguf_v2_and_v3_with_vocab_tokens_zero_false_positives() -> None:
             ),
             _kv_str(
                 "tokenizer.chat_template",
-                "{% set ns = namespace(has_sys=false) %}{% for m in messages %}{{ m.content }}{% endfor %}",
+                (
+                    "{% set ns = namespace(has_sys=false) %}"
+                    "{% for m in messages %}{{ m.content }}{% endfor %}"
+                ),
             ),
         ],
         version=2,
@@ -51,19 +54,15 @@ def test_benign_gguf_v2_and_v3_with_vocab_tokens_zero_false_positives() -> None:
 
 
 def test_invalid_magic_truncated_and_unsupported_version() -> None:
-    assert any(
-        f.rule_id == "MLA-GGUF-001" for f in scan_gguf_bytes(b"GGUF\x03", "short.gguf")
-    )
+    assert any(f.rule_id == "MLA-GGUF-001" for f in scan_gguf_bytes(b"GGUF\x03", "short.gguf"))
     assert any(
         f.rule_id == "MLA-GGUF-001" for f in scan_gguf_bytes(b"NOPE" + b"\x00" * 24, "bad.gguf")
     )
     assert any(
-        f.rule_id == "MLA-GGUF-001"
-        for f in scan_gguf_bytes(_make_gguf([], version=1), "v1.gguf")
+        f.rule_id == "MLA-GGUF-001" for f in scan_gguf_bytes(_make_gguf([], version=1), "v1.gguf")
     )
     assert any(
-        f.rule_id == "MLA-GGUF-001"
-        for f in scan_gguf_bytes(_make_gguf([], version=99), "v99.gguf")
+        f.rule_id == "MLA-GGUF-001" for f in scan_gguf_bytes(_make_gguf([], version=99), "v99.gguf")
     )
 
 

@@ -100,7 +100,7 @@ def test_prepended_polyglot_symlink_and_executable_member_detected() -> None:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_STORED) as zf:
         sym_info = zipfile.ZipInfo("archive/link")
-        sym_info.external_attr = (0o120777 << 16)
+        sym_info.external_attr = 0o120777 << 16
         zf.writestr(sym_info, "/etc/passwd")
         zf.writestr("archive/payload.sh", "#!/bin/sh\nid\n")
     prepended = b"#!/bin/sh\n# polyglot header\n" + buf.getvalue()

@@ -173,7 +173,9 @@ def _inspect_string_value(
     is_vocab_array: bool = False,
 ) -> None:
     """Inspect a decoded GGUF metadata string for SSTI gadgets and path traversal."""
-    is_chat_template = key == "tokenizer.chat_template" or key.startswith("tokenizer.chat_template.")
+    is_chat_template = key == "tokenizer.chat_template" or key.startswith(
+        "tokenizer.chat_template."
+    )
     has_jinja_syntax = "{{" in text or "{%" in text or "{#" in text
 
     if "\x00" in text:

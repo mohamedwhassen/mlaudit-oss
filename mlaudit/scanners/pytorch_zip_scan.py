@@ -204,9 +204,7 @@ def scan_pytorch_zip_bytes(
             rule_id="MLA-ZIP-007",
             severity=severity,
             title="Trailing polyglot bytes after ZIP End of Central Directory",
-            message=(
-                f"Found {len(trailing)} bytes after ZIP EOCD at offset {eocd_end}.{detail}"
-            ),
+            message=(f"Found {len(trailing)} bytes after ZIP EOCD at offset {eocd_end}.{detail}"),
             offset=eocd_end,
             evidence=f"trailing_bytes={len(trailing)}",
             cwe="CWE-434",
@@ -216,7 +214,14 @@ def scan_pytorch_zip_bytes(
 
     try:
         zf = zipfile.ZipFile(io.BytesIO(zip_payload), mode="r")
-    except (zipfile.BadZipFile, struct.error, zlib.error, RuntimeError, EOFError, ValueError) as exc:
+    except (
+        zipfile.BadZipFile,
+        struct.error,
+        zlib.error,
+        RuntimeError,
+        EOFError,
+        ValueError,
+    ) as exc:
         add_finding(
             rule_id="MLA-ZIP-001",
             severity=Severity.CRITICAL,

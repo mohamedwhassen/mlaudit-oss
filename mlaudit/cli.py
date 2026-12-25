@@ -52,8 +52,7 @@ def _format_human_report(report: ScanReport) -> str:
                 loc_parts.append(f"offset={finding.offset}")
             loc_str = f" ({', '.join(loc_parts)})" if loc_parts else ""
             lines.append(
-                f"  - [{finding.severity.value}] {finding.rule_id}: "
-                f"{finding.title}{loc_str}"
+                f"  - [{finding.severity.value}] {finding.rule_id}: {finding.title}{loc_str}"
             )
             lines.append(f"    {finding.message}")
 
@@ -78,7 +77,9 @@ def run_demo(out: TextIO | None = None) -> int:
     threshold = policy.effective_fail_on()
 
     stream.write(f"=== {TOOL_NAME} v{TOOL_VERSION} Self-Contained Supply-Chain Security Demo ===\n")
-    stream.write("All fixtures are generated in memory using pure stdlib; zero code is executed.\n\n")
+    stream.write(
+        "All fixtures are generated in memory using pure stdlib; zero code is executed.\n\n"
+    )
     stream.write(
         "BEFORE mlaudit: Blindly loading untrusted model files exposes CI/training hosts to "
         "arbitrary RCE (pickle), Jinja2 SSTI (GGUF), arbitrary file read (ONNX), "
@@ -197,7 +198,9 @@ def run_benchmark(iterations: int = 50, out: TextIO | None = None) -> int:
         p95_idx = min(len(sorted_ms) - 1, int(len(sorted_ms) * 0.95))
         p95 = sorted_ms[p95_idx]
         files_per_sec = iterations / elapsed_s if elapsed_s > 0 else 0.0
-        mb_per_sec = ((len(payload) * iterations) / (1024.0 * 1024.0)) / elapsed_s if elapsed_s > 0 else 0.0
+        mb_per_sec = (
+            ((len(payload) * iterations) / (1024.0 * 1024.0)) / elapsed_s if elapsed_s > 0 else 0.0
+        )
 
         stream.write(
             f"{label:<38} {len(payload) / 1024.0:>10.1f} {p50:>10.3f} "

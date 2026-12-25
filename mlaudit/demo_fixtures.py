@@ -219,11 +219,11 @@ def build_benign_safetensors_bytes(num_tensors: int = 2, floats_per_tensor: int 
 def build_malicious_safetensors_bytes() -> bytes:
     """Build a SafeTensors file with duplicate JSON keys, overlapping offsets, and polyglot tail."""
     raw_json = (
-        '{"__metadata__":{"format":"pt"},'
-        '"w":{"dtype":"F32","shape":[4],"data_offsets":[0,16]},'
-        '"w":{"dtype":"F32","shape":[4],"data_offsets":[0,16]},'
-        '"shadow":{"dtype":"F32","shape":[4],"data_offsets":[8,24]}}'
-    ).encode("utf-8")
+        b'{"__metadata__":{"format":"pt"},'
+        b'"w":{"dtype":"F32","shape":[4],"data_offsets":[0,16]},'
+        b'"w":{"dtype":"F32","shape":[4],"data_offsets":[0,16]},'
+        b'"shadow":{"dtype":"F32","shape":[4],"data_offsets":[8,24]}}'
+    )
     tensor_bytes = b"\x00" * 24
     polyglot_tail = b"#!/bin/sh\necho polyglot_payload\n"
     return struct.pack("<Q", len(raw_json)) + raw_json + tensor_bytes + polyglot_tail
